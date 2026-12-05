@@ -32,3 +32,10 @@ Lazy propagation segment trees are a standard technique but are fiddly to get ri
 - **Zero-size tree.** `new SegmentTree(0, ...)` is allowed; `query(0, 0)` returns the identity and `update(0, 0, tag)` does nothing.
 - **Invalid ranges** (`l < 0`, `r > n`, or `l > r`) throw a `RangeError`.
 - **Tag composition order.** When a new tag is applied to a node that already has a pending tag, the new tag is composed with the old one via `compose(newTag, oldTag)`. This matches the common convention where the new update is applied after the old one. For commutative tags (such as addition) the order does not matter; for non-commutative tags you must pass a `compose` that respects the order.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
